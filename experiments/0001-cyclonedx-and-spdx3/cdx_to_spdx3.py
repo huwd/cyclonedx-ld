@@ -1,4 +1,4 @@
-"""Convert a CycloneDX 1.x JSON SBOM into SPDX 3.0.1 JSON-LD.
+"""Convert a CycloneDX JSON SBOM, 1.x or 2.0, into SPDX 3.0.1 JSON-LD.
 
 No tool in Nixpkgs writes SPDX 3.0.1 for a Nix closure (see README.md), so
 this stands in for one. It uses SPDX's own Python bindings for 3.0.1, which
@@ -20,9 +20,43 @@ from datetime import datetime, timezone
 from spdx_python_model.bindings import v3_0_1 as spdx
 
 
+def as_1x(bom: dict) -> dict:
+    """Give a CycloneDX 2.0 document the 1.x shape the rest of this reads.
+
+    2.0 lists components under inventories, names each inventory's root as
+    its subject, uses refId for bom-ref, and can give a purl as an
+    identifier claimed by a party instead of in the purl field.
+    """
+    if "inventories" not in bom:
+        return bom
+
+    def flat(c: dict) -> dict:
+        c = dict(c)
+        if "refId" in c:
+            c["bom-ref"] = c.pop("refId")
+        if not c.get("purl"):
+            c.pop("purl", None)
+            claimed = [
+                i["value"]
+                for party in c.get("identifiers", [])
+                for i in party.get("identities", [])
+                if i.get("scheme") == "purl"
+            ]
+            if claimed:
+                c["purl"] = claimed[0]
+        return c
+
+    subjects = [flat(i["subject"]) for i in bom["inventories"] if "subject" in i]
+    return {
+        **bom,
+        "metadata": {**bom.get("metadata", {}), **({"component": subjects[0]} if subjects else {})},
+        "components": subjects[1:] + [flat(c) for i in bom["inventories"] for c in i.get("components", [])],
+    }
+
+
 def main(source: str, target: str) -> None:
     with open(source, encoding="utf-8") as f:
-        bom = json.load(f)
+        bom = as_1x(json.load(f))
 
     # Every SPDX 3 element needs an IRI. ADR 0002 leaves the namespace open,
     # so this uses a URN derived from the CycloneDX serial number. It is

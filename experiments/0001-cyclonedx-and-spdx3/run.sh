@@ -43,7 +43,7 @@ queries=("$here/queries/packages-per-document.rq" "$here/queries/join-summary.rq
 if [ "$summary" = false ]; then
   queries+=("$here/queries/package-join.rq" "$here/queries/dependency-edges.rq")
 fi
-queries+=("$here/queries/edge-summary.rq" "$here/queries/unaligned-terms.rq")
+queries+=("$here/queries/edge-summary.rq" "$here/queries/exact-purl-disagreements.rq" "$here/queries/unaligned-terms.rq")
 
 py compare.py "$model/spdx-model.ttl" "$model/spdx-context.jsonld" "$out/base.spdx3.jsonld" \
   "$out"/*.nq "$here/queries/normalise-purls.ru" "${queries[@]}"
