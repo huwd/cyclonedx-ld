@@ -1,0 +1,45 @@
+{
+  "nodes": {
+    "cyclonedx-spec": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1795770702,
+        "narHash": "sha256-YGX8Ff60SLv12cpx0bR2cpa7wIqnEq3xHbwX9eKyDik=",
+        "owner": "CycloneDX",
+        "repo": "specification",
+        "rev": "af522c00512170a677885525b3c2796ce183ed0b",
+        "type": "github"
+      },
+      "original": {
+        "owner": "CycloneDX",
+        "ref": "2.0-dev",
+        "repo": "specification",
+        "type": "github"
+      }
+    },
+    "nixpkgs": {
+      "locked": {
+        "lastModified": 1795761588,
+        "narHash": "sha256-lyvlcjA/bJySrgwKiEoIYFNkDJM6aOck6/9gGRm9He4=",
+        "owner": "NixOS",
+        "repo": "nixpkgs",
+        "rev": "78cc855faf4382e44b781c23bf9f456b924ef0e2",
+        "type": "github"
+      },
+      "original": {
+        "owner": "NixOS",
+        "ref": "nixos-unstable",
+        "repo": "nixpkgs",
+        "type": "github"
+      }
+    },
+    "root": {
+      "inputs": {
+        "cyclonedx-spec": "cyclonedx-spec",
+        "nixpkgs": "nixpkgs"
+      }
+    }
+  },
+  "root": "root",
+  "version": 7
+}
