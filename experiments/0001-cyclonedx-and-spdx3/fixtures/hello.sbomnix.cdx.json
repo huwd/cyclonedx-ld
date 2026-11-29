@@ -1,0 +1,217 @@
+{
+  "bomFormat": "CycloneDX",
+  "specVersion": "1.4",
+  "version": 1,
+  "serialNumber": "urn:uuid:9e64751e-d931-4d41-a6f3-9b649c050354",
+  "metadata": {
+    "timestamp": "2026-11-29T21:05:33.720765+00:00",
+    "properties": [
+      {
+        "name": "sbom_type",
+        "value": "runtime_only"
+      },
+      {
+        "name": "nixpkgs:metadata_source_method",
+        "value": "none"
+      },
+      {
+        "name": "nixpkgs:message",
+        "value": "No nixpkgs metadata source is available for store-path targets. Skipping nixpkgs metadata. Use a flakeref target instead."
+      }
+    ],
+    "tools": [
+      {
+        "vendor": "TII",
+        "name": "sbomnix",
+        "version": "1.10.0"
+      }
+    ],
+    "component": {
+      "type": "library",
+      "bom-ref": "/nix/store/akl8fc0p7s3pyvsv6v3wzzj3kq3wawx4-hello-2.12.3.drv",
+      "name": "hello",
+      "version": "2.12.3",
+      "purl": "pkg:nix/hello@2.12.3",
+      "cpe": "cpe:2.3:a:hello:hello:2.12.3:*:*:*:*:*:*:*",
+      "properties": [
+        {
+          "name": "nix:output_path",
+          "value": "/nix/store/dcg4mi1h810kl0q5skk995b8nb2idg1g-hello-2.12.3"
+        },
+        {
+          "name": "nix:drv_path",
+          "value": "/nix/store/akl8fc0p7s3pyvsv6v3wzzj3kq3wawx4-hello-2.12.3.drv"
+        }
+      ]
+    }
+  },
+  "components": [
+    {
+      "type": "library",
+      "bom-ref": "/nix/store/gg1090xrkfl4b84w4a8csyn75q3qas1p-glibc-2.44-57.drv",
+      "name": "glibc",
+      "version": "2.44-57",
+      "purl": "pkg:nix/glibc@2.44-57",
+      "cpe": "cpe:2.3:a:gnu:glibc:2.44-57:*:*:*:*:*:*:*",
+      "properties": [
+        {
+          "name": "nix:output_path",
+          "value": "/nix/store/754mnxiiif3q5jm5qvczm0a0d50bp9zf-glibc-2.44-57"
+        },
+        {
+          "name": "nix:output_path",
+          "value": "/nix/store/7669nqi1z4wx0srfysq2zfwbk99rz7m4-glibc-2.44-57-dev"
+        },
+        {
+          "name": "nix:output_path",
+          "value": "/nix/store/9h3ckqq251nacaid0shslqsj636kr79i-glibc-2.44-57-getent"
+        },
+        {
+          "name": "nix:output_path",
+          "value": "/nix/store/ddldjyi99ad1ya9c5vjwhahaxpqjdblp-glibc-2.44-57-bin"
+        },
+        {
+          "name": "nix:output_path",
+          "value": "/nix/store/pfvj5ldwnw4mpiai1pg1ays9sjpqh3bv-glibc-2.44-57-static"
+        },
+        {
+          "name": "nix:output_path",
+          "value": "/nix/store/prrlb78rmk7l9w2n5lm679lb4sdzfl92-glibc-2.44-57-debug"
+        },
+        {
+          "name": "nix:drv_path",
+          "value": "/nix/store/gg1090xrkfl4b84w4a8csyn75q3qas1p-glibc-2.44-57.drv"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "/nix/store/bf4708ncxi60ypfyv19gx4qgw96knq2v-libidn2-2.3.8.drv",
+      "name": "libidn2",
+      "version": "2.3.8",
+      "purl": "pkg:nix/libidn2@2.3.8",
+      "cpe": "cpe:2.3:a:gnu:libidn2:2.3.8:*:*:*:*:*:*:*",
+      "properties": [
+        {
+          "name": "nix:output_path",
+          "value": "/nix/store/amjh0p68x90y04z68afs089hncbv3lfz-libidn2-2.3.8-bin"
+        },
+        {
+          "name": "nix:output_path",
+          "value": "/nix/store/b595iz5p53fs9lgf9204vrcmis10b2pp-libidn2-2.3.8"
+        },
+        {
+          "name": "nix:output_path",
+          "value": "/nix/store/k93chanbc4zmmg3zh685nxbhf0hk4wjz-libidn2-2.3.8-devdoc"
+        },
+        {
+          "name": "nix:output_path",
+          "value": "/nix/store/qdhwzz62swnxc8y4n2s6qyvlgnaf5i06-libidn2-2.3.8-dev"
+        },
+        {
+          "name": "nix:output_path",
+          "value": "/nix/store/rs5yzsn2n0k7mx584cpd89mkl4h616vh-libidn2-2.3.8-info"
+        },
+        {
+          "name": "nix:drv_path",
+          "value": "/nix/store/bf4708ncxi60ypfyv19gx4qgw96knq2v-libidn2-2.3.8.drv"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "/nix/store/a18cm4nc4dpn8jm1xbaj4z0wabffyxra-libunistring-1.4.2.drv",
+      "name": "libunistring",
+      "version": "1.4.2",
+      "purl": "pkg:nix/libunistring@1.4.2",
+      "cpe": "cpe:2.3:a:libunistring:libunistring:1.4.2:*:*:*:*:*:*:*",
+      "properties": [
+        {
+          "name": "nix:output_path",
+          "value": "/nix/store/279lh2b00kj5lwrvssid48nc080l4vcq-libunistring-1.4.2-info"
+        },
+        {
+          "name": "nix:output_path",
+          "value": "/nix/store/abycx0cw5nqjna6wxh12c85ml8jczy0z-libunistring-1.4.2-dev"
+        },
+        {
+          "name": "nix:output_path",
+          "value": "/nix/store/f2i0dpmh1pbk1mbjn4kbp1ddixm946ma-libunistring-1.4.2"
+        },
+        {
+          "name": "nix:output_path",
+          "value": "/nix/store/s1i4264j554hwq79nvi23jv2gv5dnd10-libunistring-1.4.2-doc"
+        },
+        {
+          "name": "nix:drv_path",
+          "value": "/nix/store/a18cm4nc4dpn8jm1xbaj4z0wabffyxra-libunistring-1.4.2.drv"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "/nix/store/ghq9l4wvp71r2mc4pm5lg4xywxsklvz8-xgcc-16.2.0.drv",
+      "name": "xgcc",
+      "version": "16.2.0",
+      "purl": "pkg:nix/xgcc@16.2.0",
+      "cpe": "cpe:2.3:a:xgcc:xgcc:16.2.0:*:*:*:*:*:*:*",
+      "properties": [
+        {
+          "name": "nix:output_path",
+          "value": "/nix/store/5yk9i4x442q0gi3xhjwlkmzq30m8dxmr-xgcc-16.2.0-libgcc"
+        },
+        {
+          "name": "nix:output_path",
+          "value": "/nix/store/81n9fqbsszzfpyxh0mvmyiw5kx03qfb4-xgcc-16.2.0-checksum"
+        },
+        {
+          "name": "nix:output_path",
+          "value": "/nix/store/8ybnfyfyrmvhnswcb9a1kah9h3jybjvn-xgcc-16.2.0-lib"
+        },
+        {
+          "name": "nix:output_path",
+          "value": "/nix/store/j46hjp8fwxbrly49f9bvz459qals88zg-xgcc-16.2.0"
+        },
+        {
+          "name": "nix:output_path",
+          "value": "/nix/store/yzq7vcf27m211cgyxm07f15zg08s9yk2-xgcc-16.2.0-info"
+        },
+        {
+          "name": "nix:output_path",
+          "value": "/nix/store/zc2d77b8gasnga3q3vhi6p4m3g20dndv-xgcc-16.2.0-man"
+        },
+        {
+          "name": "nix:drv_path",
+          "value": "/nix/store/ghq9l4wvp71r2mc4pm5lg4xywxsklvz8-xgcc-16.2.0.drv"
+        }
+      ]
+    }
+  ],
+  "dependencies": [
+    {
+      "ref": "/nix/store/gg1090xrkfl4b84w4a8csyn75q3qas1p-glibc-2.44-57.drv",
+      "dependsOn": [
+        "/nix/store/bf4708ncxi60ypfyv19gx4qgw96knq2v-libidn2-2.3.8.drv",
+        "/nix/store/ghq9l4wvp71r2mc4pm5lg4xywxsklvz8-xgcc-16.2.0.drv"
+      ]
+    },
+    {
+      "ref": "/nix/store/akl8fc0p7s3pyvsv6v3wzzj3kq3wawx4-hello-2.12.3.drv",
+      "dependsOn": [
+        "/nix/store/gg1090xrkfl4b84w4a8csyn75q3qas1p-glibc-2.44-57.drv"
+      ]
+    },
+    {
+      "ref": "/nix/store/bf4708ncxi60ypfyv19gx4qgw96knq2v-libidn2-2.3.8.drv",
+      "dependsOn": [
+        "/nix/store/a18cm4nc4dpn8jm1xbaj4z0wabffyxra-libunistring-1.4.2.drv"
+      ]
+    },
+    {
+      "ref": "/nix/store/a18cm4nc4dpn8jm1xbaj4z0wabffyxra-libunistring-1.4.2.drv"
+    },
+    {
+      "ref": "/nix/store/ghq9l4wvp71r2mc4pm5lg4xywxsklvz8-xgcc-16.2.0.drv"
+    }
+  ]
+}

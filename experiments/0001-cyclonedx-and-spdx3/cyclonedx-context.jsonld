@@ -1,0 +1,39 @@
+{
+  "@context": {
+    "@version": 1.1,
+    "@vocab": "https://security-ld.invalid/cyclonedx#",
+    "cdx": "https://security-ld.invalid/cyclonedx#",
+    "spdx": "https://spdx.org/rdf/3.0.1/terms/Core/",
+    "spdxsw": "https://spdx.org/rdf/3.0.1/terms/Software/",
+    "xsd": "http://www.w3.org/2001/XMLSchema#",
+
+    "bom-ref": "@id",
+    "bomLink": "@id",
+
+    "name": "spdx:name",
+    "version": { "@id": "spdxsw:packageVersion" },
+    "purl": { "@id": "spdxsw:packageUrl", "@type": "xsd:anyURI" },
+    "cpe": "cdx:cpe",
+    "type": { "@id": "cdx:componentType", "@type": "@vocab" },
+
+    "components": { "@id": "cdx:component", "@container": "@set" },
+    "dependsOn": { "@id": "cdx:dependsOn", "@type": "@id", "@container": "@set" },
+
+    "metadata": "cdx:metadata",
+    "component": { "@id": "cdx:metadataComponent" },
+    "timestamp": { "@id": "cdx:timestamp", "@type": "xsd:dateTime" },
+    "tools": "cdx:tool",
+    "vendor": "cdx:vendor",
+
+    "bomVersion": { "@id": "cdx:bomVersion", "@type": "xsd:integer" },
+    "specVersion": "cdx:specVersion",
+    "serialNumber": { "@id": "cdx:serialNumber", "@type": "xsd:anyURI" },
+    "bomFormat": "cdx:bomFormat",
+
+    "properties": {
+      "@id": "cdx:property",
+      "@container": "@set",
+      "@context": { "name": "cdx:propertyName", "value": "cdx:propertyValue" }
+    }
+  }
+}

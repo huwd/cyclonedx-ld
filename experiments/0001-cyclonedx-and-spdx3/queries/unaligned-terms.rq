@@ -1,0 +1,12 @@
+# Predicates in each document that aren't SPDX 3 or RDF terms: what the
+# CycloneDX adaptor still holds in its placeholder namespace, and so what an
+# alignment or this project's own vocabulary would need to cover.
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+SELECT ?document ?predicate (COUNT(*) AS ?statements)
+WHERE {
+  GRAPH ?g { ?g rdfs:label ?document . ?s ?predicate ?o }
+  FILTER(!STRSTARTS(STR(?predicate), "https://spdx.org/rdf/3.0.1/terms/"))
+  FILTER(?predicate NOT IN (<http://www.w3.org/1999/02/22-rdf-syntax-ns#type>, rdfs:label))
+}
+GROUP BY ?document ?predicate
+ORDER BY ?document DESC(?statements)

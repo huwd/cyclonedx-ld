@@ -18,6 +18,7 @@ path = [
   "**/*.ttl",
   "**/*.jsonld",
   "examples/**",
+  "experiments/*/fixtures/**",
 ]
 SPDX-FileCopyrightText = "2026 Huw Diprose"
 SPDX-License-Identifier = "CC-BY-4.0"
