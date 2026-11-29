@@ -1,0 +1,21 @@
+# How many packages each combination of documents describes, counting a
+# package by its purl without qualifiers, and how many of those the
+# documents give the same exact purl. The per-package detail is in
+# package-join.rq.
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX spdxsw: <https://spdx.org/rdf/3.0.1/terms/Software/>
+PREFIX sld: <https://security-ld.invalid/vocab#>
+SELECT ?describedBy (COUNT(*) AS ?packages) (SUM(?sameExactPurl) AS ?withSameExactPurl)
+WHERE {
+  {
+    SELECT ?package (GROUP_CONCAT(DISTINCT ?document; separator="; ") AS ?describedBy)
+           (IF(COUNT(DISTINCT ?purl) = 1, 1, 0) AS ?sameExactPurl)
+    WHERE {
+      GRAPH ?g { ?g rdfs:label ?document . ?p spdxsw:packageUrl ?purl }
+      GRAPH <urn:security-ld:derived:purl-normalisation> { ?p sld:purlWithoutQualifiers ?package }
+    }
+    GROUP BY ?package
+  }
+}
+GROUP BY ?describedBy
+ORDER BY DESC(?packages)

@@ -1,0 +1,27 @@
+# How many dependency edges, as pairs of purls without qualifiers, each
+# combination of documents states. The per-edge detail is in
+# dependency-edges.rq.
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX spdx: <https://spdx.org/rdf/3.0.1/terms/Core/>
+PREFIX sld: <https://security-ld.invalid/vocab#>
+PREFIX cdx: <https://security-ld.invalid/cyclonedx#>
+SELECT ?statedBy (COUNT(*) AS ?edges)
+WHERE {
+  {
+    SELECT ?from ?to (GROUP_CONCAT(DISTINCT ?document; separator="; ") AS ?statedBy)
+    WHERE {
+      GRAPH ?g {
+        ?g rdfs:label ?document .
+        { ?a cdx:dependsOn ?b }
+        UNION
+        { ?r spdx:relationshipType <https://spdx.org/rdf/3.0.1/terms/Core/RelationshipType/dependsOn> ; spdx:from ?a ; spdx:to ?b }
+      }
+      GRAPH <urn:security-ld:derived:purl-normalisation> {
+        ?a sld:purlWithoutQualifiers ?from . ?b sld:purlWithoutQualifiers ?to
+      }
+    }
+    GROUP BY ?from ?to
+  }
+}
+GROUP BY ?statedBy
+ORDER BY DESC(?edges)

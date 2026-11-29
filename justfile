@@ -26,7 +26,7 @@ exp1 := "experiments/0001-cyclonedx-and-spdx3"
 experiment-0001 sbomnix=(exp1 + "/fixtures/hello.sbomnix.cdx.json") syft=(exp1 + "/fixtures/hello.syft.cdx.json") cdxgen=(exp1 + "/fixtures/security-ld-flake.cdxgen.cdx.json"):
     nix shell .#experiment-python -c {{exp1}}/run.sh \
       "$(nix build .#spdx-model --no-link --print-out-paths)" \
-      "$(mktemp -d)" {{sbomnix}} \
+      "$(mktemp -d)" {{sbomnix}} sbomnix \
       {{syft}} Syft {{cdxgen}} cdxgen
 
 # Regenerate the hello fixtures: sbomnix and Syft on the closure of
@@ -34,7 +34,8 @@ experiment-0001 sbomnix=(exp1 + "/fixtures/hello.sbomnix.cdx.json") syft=(exp1 +
 experiment-0001-fixtures:
     {{exp1}}/make-fixtures.sh {{exp1}}/fixtures
 
-# Make the three SBOMs for another closure and flake, then run on them:
+# Make the three SBOMs for another closure and flake, then run on them,
+# printing only the summary tables:
 #   just experiment-0001-on ~/.config/nixos-config/result laptop ~/.config/nixos-config
 experiment-0001-on store-path name flake-dir:
     #!/usr/bin/env bash
@@ -42,4 +43,6 @@ experiment-0001-on store-path name flake-dir:
     out=$(mktemp -d)
     read -r sbomnix syft cdxgen < <({{exp1}}/make-fixtures.sh "$out" {{store-path}} {{name}} {{flake-dir}} | tail -1)
     echo "SBOMs in $out" >&2
-    just experiment-0001 "$sbomnix" "$syft" "$cdxgen"
+    nix shell .#experiment-python -c {{exp1}}/run.sh \
+      "$(nix build .#spdx-model --no-link --print-out-paths)" "$out/results" --summary \
+      "$sbomnix" sbomnix "$syft" Syft "$cdxgen" cdxgen
