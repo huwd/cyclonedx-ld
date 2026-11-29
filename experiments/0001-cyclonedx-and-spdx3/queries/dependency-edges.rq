@@ -1,0 +1,22 @@
+# Every dependency, as a pair of purls without qualifiers, and the documents
+# that state it. CycloneDX states dependencies directly between components;
+# SPDX 3 states them as Relationship elements with from, to and
+# relationshipType.
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX spdx: <https://spdx.org/rdf/3.0.1/terms/Core/>
+PREFIX sld: <https://security-ld.invalid/vocab#>
+PREFIX cdx: <https://security-ld.invalid/cyclonedx#>
+SELECT ?from ?to (GROUP_CONCAT(DISTINCT ?document; separator="; ") AS ?statedBy)
+WHERE {
+  GRAPH ?g {
+    ?g rdfs:label ?document .
+    { ?a cdx:dependsOn ?b }
+    UNION
+    { ?r spdx:relationshipType <https://spdx.org/rdf/3.0.1/terms/Core/RelationshipType/dependsOn> ; spdx:from ?a ; spdx:to ?b }
+  }
+  GRAPH <urn:security-ld:derived:purl-normalisation> {
+    ?a sld:purlWithoutQualifiers ?from . ?b sld:purlWithoutQualifiers ?to
+  }
+}
+GROUP BY ?from ?to
+ORDER BY ?from ?to

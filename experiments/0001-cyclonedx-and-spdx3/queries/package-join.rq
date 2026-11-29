@@ -1,0 +1,14 @@
+# Each package, by purl without qualifiers, with the documents that describe
+# it and whether they agree on the exact purl. The documents give the same
+# package different IRIs, so this join can only work through purls.
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX spdxsw: <https://spdx.org/rdf/3.0.1/terms/Software/>
+PREFIX sld: <https://security-ld.invalid/vocab#>
+SELECT ?package (COUNT(DISTINCT ?g) AS ?documents) (COUNT(DISTINCT ?purl) AS ?exactPurls)
+       (GROUP_CONCAT(DISTINCT ?document; separator="; ") AS ?describedBy)
+WHERE {
+  GRAPH ?g { ?g rdfs:label ?document . ?p spdxsw:packageUrl ?purl }
+  GRAPH <urn:security-ld:derived:purl-normalisation> { ?p sld:purlWithoutQualifiers ?package }
+}
+GROUP BY ?package
+ORDER BY DESC(?documents) ?package

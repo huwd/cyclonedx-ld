@@ -1,0 +1,12 @@
+# How many packages each document describes, and how many distinct purls it
+# uses before and after qualifiers are removed.
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX spdxsw: <https://spdx.org/rdf/3.0.1/terms/Software/>
+PREFIX sld: <https://security-ld.invalid/vocab#>
+SELECT ?document (COUNT(DISTINCT ?purl) AS ?purls) (COUNT(DISTINCT ?base) AS ?withoutQualifiers)
+WHERE {
+  GRAPH ?g { ?g rdfs:label ?document . ?package spdxsw:packageUrl ?purl }
+  OPTIONAL { GRAPH <urn:security-ld:derived:purl-normalisation> { ?package sld:purlWithoutQualifiers ?base } }
+}
+GROUP BY ?document
+ORDER BY ?document
