@@ -35,10 +35,17 @@ It ran on 29 November 2026, with the tools in this flake's pinned Nixpkgs, on tw
   Its document is valid against the `2.0-dev` schemas this repository pins.
   It has 2.0's new shape: components under `inventories`, `refId` instead of `bom-ref`, purls as identifiers claimed by a named party, and evidence of how each identity was found.
   Its purls are `pkg:generic/nixpkgs@78cc855`, so nothing joins them to packages in a closure, and its root, a flake, has no purl, so its dependency edges can't join either.
+- **`nix` isn't a registered purl type.**
+  sbomnix and Syft write `pkg:nix/…` anyway.
+  cdxgen writes `pkg:generic/…` instead, with a `cdx:purl:proposedType=nix` property, because, as its source puts it, `pkg:nix` "would squat a namespace no vulnerability database recognises".
+  [package-url/purl-spec#877](https://github.com/package-url/purl-spec/pull/877) proposes a `nix` type, with the origin, such as `nixpkgs`, as a namespace, the attribute path as the name, and optional `commit`, `system`, `output` and `flakeref` qualifiers.
+  On 29 November 2026 it was waiting for review.
+  None of the three tools writes that form, so every `pkg:nix` purl here would change if it merged.
 - **A purl doesn't identify a Nix build.**
   On the laptop, 268 of sbomnix's purls each name two or more different derivations, 552 components in all: `pkg:nix/libwebp@1.6.0` names four.
   These can differ in patches, overrides or inputs, so a triage decision about one isn't necessarily true of the others.
   Syft's `outputhash` qualifier tells them apart, and is exactly what normalising removes.
+  The proposed `commit`, `system` and `output` qualifiers would separate some of them, but not two overrides of the same attribute at the same revision.
 - **The approach holds at the size of a NixOS system.**
   The laptop's sbomnix SBOM, of 2,144 packages, converts to SPDX 3.0.1 that passes SPDX's shapes, and its two forms agree on all 10,855 dependency edges between purls.
 - **Tools disagree on names and versions, as well as qualifiers.**
@@ -62,6 +69,10 @@ These are inputs for decision records, not decisions.
 
   2.0's party-claimed identifiers and evidence fit this: record each tool's claim, and derive matches with their provenance.
 - Prefer sbomnix's names for Nix closures, because they come from derivations, and treat a store-path parser like Syft's as a second, weaker claim.
+- Follow purl-spec#877 before fixing how Nix packages are named.
+  Under the proposed type, a closure package's `commit` qualifier would also link it to the nixpkgs flake input that cdxgen describes, which nothing joins today.
+- Test the same approach on ecosystems with registered purl types, where tools should agree on purls without normalising.
+  Experiment 0002 is planned to do this for npm, RubyGems and PyPI.
 - The namespace and BOM-Link questions in ADR 0002 are now concrete: the adaptor already mints `urn:cdx:` IRIs, and the SPDX converter mints placeholder `urn:spdx-experiment:` IRIs.
 - cdxgen is the closest to what the graph needs, but would need closure support for Nix.
   sbomnix stays the source for closures until then.
@@ -87,6 +98,7 @@ just experiment-0001 SBOMNIX.cdx.json SYFT.cdx.json CDXGEN.cdx.json
 ```
 
 `just experiment-0001` prints the full results as Markdown tables.
+`just experiment-0001-on` prints only the summaries, because a whole system's per-package tables run to thousands of rows.
 
 ## What's here
 
@@ -97,9 +109,9 @@ just experiment-0001 SBOMNIX.cdx.json SYFT.cdx.json CDXGEN.cdx.json
 | `cdx_to_spdx3.py` | converts CycloneDX to SPDX 3.0.1 with SPDX's bindings, carrying over packages, purls, CPEs and dependencies |
 | `cyclonedx-context.jsonld` | the CycloneDX adaptor's JSON-LD context: SPDX 3 terms where they fit, and a placeholder namespace, `https://security-ld.invalid/cyclonedx#`, for everything else |
 | `to_nquads.py` | the CycloneDX adaptor's preprocessing, and the loader for both formats; each document goes into its own named graph |
-| `queries/` | the SPARQL update that normalises purls, and the queries behind the findings |
+| `queries/` | the SPARQL update that normalises purls, and the queries behind the findings, including summaries by which documents agree |
 | `compare.py` | checks the SPDX 3 document against SPDX's SHACL shapes, loads every document into one store, and runs the queries |
-| `run.sh` | runs the steps in order |
+| `run.sh` | runs the steps in order on any set of CycloneDX SBOMs, converting the first to SPDX 3.0.1; experiment 0002 reuses it |
 
 The `.invalid` namespaces are placeholders, chosen so that they can't clash with real terms.
 They will be replaced once the namespace is decided.
