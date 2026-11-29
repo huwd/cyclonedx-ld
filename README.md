@@ -23,6 +23,7 @@ The vocabulary follows the schemas on the specification's [`2.0-dev` branch](htt
 | `flake.nix`, `flake.lock` | the pinned CycloneDX 2.0 schemas, and a development shell with the tools the checks use |
 | `justfile` | the checks, and a recipe that prints the path of the pinned schemas |
 | `docs/decisions/` | decision records: why the vocabulary is the way it is |
+| `docs/product/` | what the vocabulary is for and what else exists, starting with [a survey of related standards and vocabularies](docs/product/landscape.md) |
 | `docs/style-guide.md` | how to write documentation here |
 | `LICENSES/`, `REUSE.toml` | the licence texts, and which licence covers each file |
 
