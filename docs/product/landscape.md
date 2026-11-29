@@ -2,7 +2,7 @@
 
 This page surveys the open standards, open-source vocabularies and open tools that a linked-data security graph could reuse, link to or learn from.
 It covers the whole path from what software is present, through its vulnerabilities and the threats against it, to the controls and best practice that should hold, how an attack would be detected, and the evidence that the controls work.
-Use it to decide what this vocabulary should define itself, what it should link to by IRI, and where a mapping from another format would add the most.
+Use it to decide what this project should define itself, what it should link to by IRI, and which formats most need an adaptor.
 
 The scope is open standards and openly licensed work.
 Commercial products are left out, except where a company publishes an open specification.
@@ -29,7 +29,7 @@ Versions, licences and activity change, so check a project before depending on i
 
 ## How to read the tables
 
-Each entry has a **fit** for this vocabulary:
+Each entry has a **fit** for this project:
 
 | Fit | Meaning |
 | --- | --- |
@@ -56,8 +56,8 @@ Joining documents depends on everyone naming the same thing the same way.
 
 | Standard | What it covers | Format | Licence | Status | Fit |
 | --- | --- | --- | --- | --- | --- |
-| [CycloneDX 2.0](https://github.com/CycloneDX/specification/tree/2.0-dev) | bills of materials, plus threats, risks, controls, requirements and evidence | JSON Schema, in 35 modules | Apache-2.0 | unreleased; `2.0-dev` branch | the subject of this vocabulary |
-| [SPDX 3.0](https://github.com/spdx/spdx-3-model) | bills of materials, with security, build, AI and dataset profiles; the security profile covers VEX, CVSS, EPSS, KEV and SSVC | native RDF: an OWL model with SHACL shapes, serialised as JSON-LD | see the repository | 3.0.1 released December 2024; 3.1-rc1 January 2026 | Align: the nearest RDF equivalent, so equivalent terms should be mapped |
+| [CycloneDX 2.0](https://github.com/CycloneDX/specification/tree/2.0-dev) | bills of materials, plus threats, risks, controls, requirements and evidence | JSON Schema, in 35 modules | Apache-2.0 | unreleased; `2.0-dev` branch | the first adaptor |
+| [SPDX 3.0](https://github.com/spdx/spdx-3-model) | bills of materials, with security, build, AI and dataset profiles; the security profile covers VEX, CVSS, EPSS, KEV and SSVC | native RDF: an OWL model with SHACL shapes, serialised as JSON-LD | see the repository | 3.0.1 released December 2024; 3.1-RC1 January 2026, adding Safety, Service, Hardware, Supply chain and Operations profiles | Base vocabulary: already RDF, so its classes are used wherever they fit, and SPDX 3 documents need little adapting ([ADR 0002](../decisions/0002-rename-to-security-ld-with-format-adaptors.md)) |
 | [Cybersecurity Ontology Network](https://github.com/tecnomod-um/CybersecurityOntologyNetwork) | an OWL 2 ontology based on CycloneDX 1.x, with vulnerability and NVD ontologies and SHACL shapes | native RDF | CC0-1.0 | FOIS 2024 paper; last changed October 2025 | Align, and borrow from its vulnerability modelling |
 | [SLSA](https://github.com/slsa-framework/slsa) and [in-toto attestations](https://github.com/in-toto/attestation) | build provenance and signed claims about artefacts | JSON | see the repositories | active | Map: provenance becomes evidence for controls |
 | [Transparency Exchange API](https://github.com/CycloneDX/transparency-exchange-api) | discovering and distributing BOMs and attestations | API specification | Apache-2.0 | active | Watch, for how a cross-repository graph could collect documents |
@@ -89,8 +89,9 @@ Joining documents depends on everyone naming the same thing the same way.
 
 | Standard | What it covers | Format | Licence | Status | Fit |
 | --- | --- | --- | --- | --- | --- |
-| CycloneDX 2.0 [`threat`](https://github.com/CycloneDX/specification/blob/2.0-dev/schema/2.0/modules/cyclonedx-threat-2.0.schema.json), [`blueprint`](https://github.com/CycloneDX/specification/blob/2.0-dev/schema/2.0/modules/cyclonedx-blueprint-2.0.schema.json), [`risk`](https://github.com/CycloneDX/specification/blob/2.0-dev/schema/2.0/modules/cyclonedx-risk-2.0.schema.json) | threats, attack trees and paths, trust boundaries and data flows, and inherent, residual and target risk | JSON Schema | Apache-2.0 | unreleased | the subject of this vocabulary |
+| CycloneDX 2.0 [`threat`](https://github.com/CycloneDX/specification/blob/2.0-dev/schema/2.0/modules/cyclonedx-threat-2.0.schema.json), [`blueprint`](https://github.com/CycloneDX/specification/blob/2.0-dev/schema/2.0/modules/cyclonedx-blueprint-2.0.schema.json), [`risk`](https://github.com/CycloneDX/specification/blob/2.0-dev/schema/2.0/modules/cyclonedx-risk-2.0.schema.json) | threats, attack trees and paths, trust boundaries and data flows, and inherent, residual and target risk | JSON Schema | Apache-2.0 | unreleased | covered by the CycloneDX adaptor |
 | [D3FEND](https://github.com/d3fend/d3fend-ontology) | defensive techniques, mapped to the ATT&CK techniques they counter, plus digital artefacts | native RDF: OWL 2 DL, as Turtle, JSON-LD and RDF/XML | MIT | active; 0.26.x releases in 2026 | Link: name countermeasures by D3FEND class, and let its mappings connect controls to ATT&CK |
+| SPDX 3.1 threats and controls | a planned profile integrating ATT&CK and D3FEND, according to the [3.1 roadmap](https://spdxai.github.io/assets/20260201-spdx31-fosdem.pdf) | native RDF | see the SPDX repository | on the roadmap to 3.1-RC2, with a weekly working group; no date | Watch: may provide terms this project would otherwise define |
 | [Open Threat Model (OTM)](https://github.com/iriusrisk/OpenThreatModel) | a tool-neutral threat model: components, trust zones, data flows, threats, mitigations | JSON or YAML | CC-BY-SA-4.0 | open specification from IriusRisk; last changed December 2025 | Map: a source of threat models to import |
 | [Threagile](https://github.com/Threagile/threagile) | threat modelling as code, with risk rules run against a model | YAML | MIT | last changed April 2026 | Learn: rules evaluated against a model are the pattern this graph needs |
 | [OWASP Threat Dragon](https://github.com/OWASP/threat-dragon) | a threat-modelling tool with STRIDE, LINDDUN and other methods | JSON | Apache-2.0 | active | Map: a source of threat models to import |
@@ -106,7 +107,7 @@ Response is different: playbooks and commands describe actions to take, which Cy
 
 | Standard | What it covers | Format | Licence | Status | Fit |
 | --- | --- | --- | --- | --- | --- |
-| CycloneDX 2.0 [`threat`](https://github.com/CycloneDX/specification/blob/2.0-dev/schema/2.0/modules/cyclonedx-threat-2.0.schema.json) indicators and signatures, and [`behavior`](https://github.com/CycloneDX/specification/blob/2.0-dev/schema/2.0/modules/cyclonedx-behavior-2.0.schema.json) | indicators of compromise and attack, typed detection signatures, and declared and observed behaviour | JSON Schema | Apache-2.0 | unreleased | the subject of this vocabulary |
+| CycloneDX 2.0 [`threat`](https://github.com/CycloneDX/specification/blob/2.0-dev/schema/2.0/modules/cyclonedx-threat-2.0.schema.json) indicators and signatures, and [`behavior`](https://github.com/CycloneDX/specification/blob/2.0-dev/schema/2.0/modules/cyclonedx-behavior-2.0.schema.json) | indicators of compromise and attack, typed detection signatures, and declared and observed behaviour | JSON Schema | Apache-2.0 | unreleased | covered by the CycloneDX adaptor |
 | [YARA](https://virustotal.github.io/yara/) | pattern-matching rules for files and memory | rule language | BSD-3-Clause | active, with a Rust rewrite, [YARA-X](https://github.com/VirusTotal/yara-x) | Map: one of CycloneDX's signature types |
 | [Snort](https://www.snort.org/) | network intrusion detection rules | rule language | see the [repository](https://github.com/snort3/snort3) | active | Map: one of CycloneDX's signature types |
 | [Sigma](https://sigmahq.io/) | detection rules for log events, independent of any one SIEM | YAML, defined by the [Sigma specification](https://github.com/SigmaHQ/sigma-specification) | see the repository | active | Map: not one of CycloneDX's signature types, so a threat would refer to a Sigma rule by link |
@@ -140,7 +141,7 @@ Its risk module lists `privacy` as a risk domain alongside `security`, so a priv
 
 | Standard | What it covers | Format | Licence | Status | Fit |
 | --- | --- | --- | --- | --- | --- |
-| CycloneDX 2.0 `data` | data profiles: data objects, subjects, purposes, classification, jurisdictions, regulations and governance | JSON Schema | Apache-2.0 | unreleased | the subject of this vocabulary |
+| CycloneDX 2.0 `data` | data profiles: data objects, subjects, purposes, classification, jurisdictions, regulations and governance | JSON Schema | Apache-2.0 | unreleased | covered by the CycloneDX adaptor |
 | [Data Privacy Vocabulary (DPV)](https://w3id.org/dpv) | personal data categories, purposes, legal bases, processing, and technical and organisational measures, with extensions for risk, law and technology | native RDF | W3C Community Group report; see the [repository](https://github.com/w3c-cg/dpv) | 2.x; its repository holds versions up to 2.3 | Align: map CycloneDX's purposes, subjects and data classifications to DPV concepts, and its measures to controls |
 
 ## Linked-data building blocks
@@ -164,7 +165,7 @@ General vocabularies that a security graph should use, not reinvent.
 | [Dependency-Track](https://github.com/DependencyTrack/dependency-track) | tracks components and vulnerabilities across many projects' CycloneDX SBOMs, with VEX-based triage; Apache-2.0, OWASP | Learn: shows what triage across projects needs in practice |
 | [Oxigraph](https://github.com/oxigraph/oxigraph) | an RDF store and SPARQL engine, with a WASM build for browsers | Watch: a candidate for querying the graph, including from a static page in a browser |
 
-## What this means for cyclonedx-ld
+## What this means for security-ld
 
 These are the options the survey suggests.
 Choosing between them needs decision records.
@@ -172,13 +173,14 @@ Choosing between them needs decision records.
 - **Link out, don't redefine.**
   Purls, CVE records, ATT&CK techniques, D3FEND countermeasures, PROV-O and the DPV risk concepts already have IRIs or RDF terms.
   The vocabulary should refer to them, for example by mapping a CycloneDX technique ID to its D3FEND ATT&CK class.
-- **Align with SPDX 3.0, UCO and the Cybersecurity Ontology Network** where they model the same thing, so data described in either vocabulary can be queried together.
+- **Build on SPDX 3, and align with UCO and the Cybersecurity Ontology Network** where they model the same thing, so data described in any of them can be queried together.
+  [ADR 0002](../decisions/0002-rename-to-security-ld-with-format-adaptors.md) makes SPDX 3 the base vocabulary, with CycloneDX as the first adaptor.
 - **Treat OSCAL and Gemara as the next mappings after CycloneDX.**
   Their control catalogues and evaluation results, in RDF and joined to CycloneDX controls and components, are what would turn best practice into findings that a person or an AI agent can query.
   Nobody has published that yet.
 - **Mint IRIs for CWE and CAPEC carefully, or not at all.**
   With SEPSES gone, there is no maintained RDF form for them.
-  A thin, shared set of IRIs would help every project, but it's a separate job from this vocabulary.
+  A thin, shared set of IRIs would help every project, but it's a separate job from this project.
 - **Align CycloneDX data profiles with DPV.**
   DPV already names purposes, data categories, legal bases and protective measures in RDF, so the vocabulary can map to it instead of minting its own privacy terms.
 - **Compare approaches with the LinkML model of STIX.**

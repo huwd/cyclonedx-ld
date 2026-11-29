@@ -1,6 +1,6 @@
 # Product
 
-Pages about what this vocabulary is for, who it serves and what else exists, so that choices about scope can be made against the wider landscape.
+Pages about what this project is for, who it serves and what else exists, so that choices about scope can be made against the wider landscape.
 
 They differ from the other documentation here:
 
