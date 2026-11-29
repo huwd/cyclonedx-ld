@@ -50,6 +50,7 @@ experiment-0001-on store-path name flake-dir:
 # ── Experiment 0002: npm, RubyGems and PyPI ────────────────────────────────
 
 exp2 := "experiments/0002-registered-ecosystems"
+exp3 := "experiments/0003-advisory-matching"
 
 # Run experiment 0002 on its fixtures, one app at a time
 experiment-0002:
@@ -68,3 +69,11 @@ experiment-0002:
 # Regenerate experiment 0002's fixtures from the pinned app commits
 experiment-0002-fixtures:
     {{exp2}}/make-fixtures.sh {{exp2}}/fixtures
+
+# Run experiment 0003's first pass: match experiment 0002's SBOMs against a
+# fresh OSV snapshot, and compare with osv-scanner and grype (needs the network)
+experiment-0003:
+    #!/usr/bin/env bash
+    set -euo pipefail
+    py=$(nix build .#experiment-python --no-link --print-out-paths)
+    PATH="$py/bin:$PATH" {{exp3}}/run.sh "$(mktemp -d)"

@@ -1,0 +1,25 @@
+# Why each package in each SBOM matched an advisory: which SBOM named it,
+# which advisory revision, whether its version list or a range matched,
+# that range's bounds, and which matcher said so.
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX spdxsw: <https://spdx.org/rdf/3.0.1/terms/Software/>
+PREFIX osv: <https://security-ld.invalid/osv#>
+PREFIX sld: <https://security-ld.invalid/vocab#>
+
+SELECT ?sbom ?package ?id ?modified ?how ?introduced ?fixed ?matcher WHERE {
+  GRAPH <urn:security-ld:matches> {
+    ?match sld:package ?package ; sld:advisory ?advisory ; sld:advisoryRevision ?revision ;
+      sld:byVersionList ?list ; sld:matchedBy ?matcher .
+    OPTIONAL { ?match sld:byRange ?range }
+  }
+  GRAPH ?doc { ?component spdxsw:packageUrl ?package . ?doc rdfs:label ?sbom }
+  GRAPH ?revision {
+    ?advisory osv:id ?id ; osv:modified ?modified .
+    OPTIONAL {
+      ?range osv:event ?e1 . ?e1 osv:introduced ?introduced .
+      OPTIONAL { ?range osv:event ?e2 . ?e2 osv:fixed ?fixed }
+    }
+  }
+  BIND (IF(?list, IF(BOUND(?range), "version list and range", "version list"), "range") AS ?how)
+}
+ORDER BY ?sbom ?package ?id
