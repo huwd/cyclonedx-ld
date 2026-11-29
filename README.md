@@ -30,7 +30,7 @@ As of November 2026, CycloneDX 2.0 has not been released.
 | --- | --- |
 | `flake.nix`, `flake.lock` | the pinned CycloneDX 2.0 schemas and SPDX 3.0.1 context and shapes, and a development shell with the tools the checks and experiments use |
 | `justfile` | the checks, a recipe that prints the path of the pinned schemas, and recipes that run the experiments |
-| `experiments/` | experiments that test a design choice before it's made, starting with [CycloneDX and SPDX 3 in one graph](experiments/0001-cyclonedx-and-spdx3/README.md) |
+| `experiments/` | experiments that test a design choice before it's made, starting with [CycloneDX and SPDX 3 in one graph](experiments/0001-cyclonedx-and-spdx3/README.md), for Nix closures, and [npm, RubyGems and PyPI in one graph](experiments/0002-registered-ecosystems/README.md) |
 | `docs/decisions/` | decision records: why the vocabulary and adaptors are the way they are |
 | `docs/product/` | what the project is for and what else exists, starting with [a survey of related standards and vocabularies](docs/product/landscape.md) |
 | `docs/style-guide.md` | how to write documentation here |
