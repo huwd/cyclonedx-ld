@@ -46,3 +46,25 @@ experiment-0001-on store-path name flake-dir:
     nix shell .#experiment-python -c {{exp1}}/run.sh \
       "$(nix build .#spdx-model --no-link --print-out-paths)" "$out/results" --summary \
       "$sbomnix" sbomnix "$syft" Syft "$cdxgen" cdxgen
+
+# ── Experiment 0002: npm, RubyGems and PyPI ────────────────────────────────
+
+exp2 := "experiments/0002-registered-ecosystems"
+
+# Run experiment 0002 on its fixtures, one app at a time
+experiment-0002:
+    #!/usr/bin/env bash
+    set -euo pipefail
+    model=$(nix build .#spdx-model --no-link --print-out-paths)
+    for app in solid-oidc learn_hanzi houseprices; do
+      echo "# $app"
+      echo
+      f={{exp2}}/fixtures/$app
+      nix shell .#experiment-python -c {{exp1}}/run.sh "$model" "$(mktemp -d)" --summary \
+        $f.cdxgen.cdx.json cdxgen $f.syft.cdx.json Syft $f.trivy.cdx.json Trivy
+      echo
+    done
+
+# Regenerate experiment 0002's fixtures from the pinned app commits
+experiment-0002-fixtures:
+    {{exp2}}/make-fixtures.sh {{exp2}}/fixtures
