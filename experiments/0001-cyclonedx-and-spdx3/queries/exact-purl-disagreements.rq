@@ -1,0 +1,20 @@
+# Packages that the documents describe with different exact purls, once
+# qualifiers are removed: each purl, and the documents that use it.
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX spdxsw: <https://spdx.org/rdf/3.0.1/terms/Software/>
+PREFIX sld: <https://security-ld.invalid/vocab#>
+SELECT ?package ?purl (GROUP_CONCAT(DISTINCT ?document; separator="; ") AS ?usedBy)
+WHERE {
+  {
+    SELECT ?package WHERE {
+      GRAPH ?g { ?p spdxsw:packageUrl ?purl }
+      GRAPH <urn:security-ld:derived:purl-normalisation> { ?p sld:purlWithoutQualifiers ?package }
+    }
+    GROUP BY ?package
+    HAVING (COUNT(DISTINCT ?purl) > 1)
+  }
+  GRAPH ?g { ?g rdfs:label ?document . ?p spdxsw:packageUrl ?purl }
+  GRAPH <urn:security-ld:derived:purl-normalisation> { ?p sld:purlWithoutQualifiers ?package }
+}
+GROUP BY ?package ?purl
+ORDER BY ?package ?purl

@@ -16,8 +16,12 @@
 #   make-fixtures.sh OUT-DIR [STORE-PATH NAME FLAKE-DIR]
 set -euo pipefail
 
+# Tools come from this repository's pinned Nixpkgs, even when a step runs in
+# another folder.
+root=$(git rev-parse --show-toplevel)
+
 out=$(realpath "$1")
-target=${2:-$(nix build --inputs-from . nixpkgs#hello --no-link --print-out-paths)}
+target=${2:-$(nix build --inputs-from "$root" nixpkgs#hello --no-link --print-out-paths)}
 name=${3:-hello}
 flake=$(realpath "${4:-.}")
 flake_name=$( [ -n "${4:-}" ] && basename "$flake" || echo security-ld)
@@ -25,7 +29,7 @@ flake_name=${flake_name#.}-flake
 mkdir -p "$out"
 work=$(mktemp -d)
 trap 'rm -rf "$work"' EXIT
-run() { nix shell --inputs-from . "nixpkgs#$1" -c "${@:2}"; }
+run() { nix shell --inputs-from "$root" "nixpkgs#$1" -c "${@:2}"; }
 
 target=$(realpath "$target")
 run sbomnix sbomnix "$target" --cdx "$out/$name.sbomnix.cdx.json" \

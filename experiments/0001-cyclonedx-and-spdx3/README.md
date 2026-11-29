@@ -72,7 +72,7 @@ These are inputs for decision records, not decisions.
 - Follow purl-spec#877 before fixing how Nix packages are named.
   Under the proposed type, a closure package's `commit` qualifier would also link it to the nixpkgs flake input that cdxgen describes, which nothing joins today.
 - Test the same approach on ecosystems with registered purl types, where tools should agree on purls without normalising.
-  Experiment 0002 is planned to do this for npm, RubyGems and PyPI.
+  [Experiment 0002](../0002-registered-ecosystems/README.md) does this for npm, RubyGems and PyPI.
 - The namespace and BOM-Link questions in ADR 0002 are now concrete: the adaptor already mints `urn:cdx:` IRIs, and the SPDX converter mints placeholder `urn:spdx-experiment:` IRIs.
 - cdxgen is the closest to what the graph needs, but would need closure support for Nix.
   sbomnix stays the source for closures until then.
