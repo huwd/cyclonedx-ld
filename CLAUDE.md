@@ -1,6 +1,6 @@
 # Working in this repository
 
-This repository publishes a JSON-LD context and RDF vocabulary for CycloneDX 2.0 ([0001](docs/decisions/0001-why-this-project.md)).
+This repository publishes a linked-data vocabulary for a security graph, and adaptors that bring existing formats into it, starting with CycloneDX 2.0 ([0001](docs/decisions/0001-why-this-project.md), [0002](docs/decisions/0002-rename-to-security-ld-with-format-adaptors.md)).
 
 ## Making changes
 
@@ -14,7 +14,12 @@ This repository publishes a JSON-LD context and RDF vocabulary for CycloneDX 2.0
   Don't pipe its output through `tail` or `head`, because that hides failures.
 - Every file needs a licence in `REUSE.toml`: CC-BY-4.0 for the vocabulary and documentation, Apache-2.0 for code.
 
-## Following CycloneDX 2.0
+## Adaptors
+
+- Use SPDX 3 classes and properties wherever they fit, and define a term here only when neither SPDX 3 nor a shared vocabulary such as PROV-O has one ([0002](docs/decisions/0002-rename-to-security-ld-with-format-adaptors.md)).
+- Never use `w3id.org/security` for this project's terms: it belongs to the W3C Credentials Community Group's Security Vocabulary.
+
+### Following CycloneDX 2.0
 
 - The `cyclonedx-spec` flake input pins the `2.0-dev` branch; `just schemas` prints the path of the pinned schemas.
 - Base terms on the pinned schemas, not on the CycloneDX website or memory of 1.x, because 2.0 renames fields such as `bom-ref` to `refId`.

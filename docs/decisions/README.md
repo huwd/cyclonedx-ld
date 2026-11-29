@@ -1,6 +1,6 @@
 # Decision records
 
-Significant decisions about this vocabulary, one per file, with the context and the options that lost.
+Significant decisions about this repository's vocabulary and adaptors, one per file, with the context and the options that lost.
 Each record follows Michael Nygard's format: a short Markdown file with a title, status, context, decision and consequences.
 It adds three things:
 
@@ -31,4 +31,5 @@ Avoid "I" and "we", so a record reads the same whoever wrote it.
 
 | Record | Status |
 | --- | --- |
-| [0001. Publish a linked-data vocabulary for CycloneDX 2.0, tracking its development branch](0001-why-this-project.md) | Accepted |
+| [0001. Publish a linked-data vocabulary for CycloneDX 2.0, tracking its development branch](0001-why-this-project.md) | Accepted; scope changed by 0002 |
+| [0002. Rename to security-ld, and treat CycloneDX as one adaptor aligned to SPDX 3](0002-rename-to-security-ld-with-format-adaptors.md) | Accepted |

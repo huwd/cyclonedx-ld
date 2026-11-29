@@ -4,7 +4,7 @@
 - **Decided by:** @handle, @handle
 - **Decided:** YYYY-MM-DD, or YYYY-MM if the exact day is unknown
 - **Recorded:** YYYY-MM-DD
-- **Discussion:** [#issue](https://github.com/huwd/cyclonedx-ld/issues/NUMBER), [#PR](https://github.com/huwd/cyclonedx-ld/pull/NUMBER)
+- **Discussion:** [#issue](https://github.com/huwd/security-ld/issues/NUMBER), [#PR](https://github.com/huwd/security-ld/pull/NUMBER)
 
 ## Summary
 

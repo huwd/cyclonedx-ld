@@ -31,12 +31,15 @@ Inside code, use whatever the command or file needs.
 
 | Write | Not | Notes |
 | --- | --- | --- |
+| security-ld | `Security-LD`, `SecurityLD` | the project's name, always in lower case |
 | CycloneDX | `Cyclonedx`, `CDX` | `cdx` is fine as a prefix in code |
+| SPDX 3 | `SPDX3`, `SPDXv3` | name the minor version, such as SPDX 3.0.1 or 3.1, when it matters |
 | CycloneDX 2.0 | `CDX2`, `v2` | name the branch, `2.0-dev`, when it matters that it's unreleased |
 | BOM-Link | `bom link`, `bomlink` | the `urn:cdx:` identifiers that CycloneDX defines |
 | JSON-LD, RDF, SPARQL, SHACL, OWL | lower case | |
 | IRI | `URI`, `URL` | for RDF identifiers; use URL for a web page |
-| vocabulary | `ontology` | for what this project publishes; "ontology" is fine when comparing with other projects |
+| vocabulary | `ontology` | for the terms this project publishes; "ontology" is fine when comparing with other projects |
+| adaptor | `adapter`, `connector` | the part that brings one input format into the graph |
 | GitHub | `Github`, `github` | |
 | Nix | `nix` | the language and package manager; `nix build` in code |
 | Nixpkgs | `nixpkgs` | the package collection; `nixpkgs` when it means the flake input |

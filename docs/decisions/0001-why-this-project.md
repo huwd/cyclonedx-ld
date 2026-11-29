@@ -1,6 +1,6 @@
 # 0001. Publish a linked-data vocabulary for CycloneDX 2.0, tracking its development branch
 
-- **Status:** Accepted
+- **Status:** Accepted; scope changed by [0002](0002-rename-to-security-ld-with-format-adaptors.md), which keeps this mapping as the first adaptor
 - **Decided by:** @huwd
 - **Decided:** 2026-11-29
 - **Recorded:** 2026-11-29
