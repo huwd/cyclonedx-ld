@@ -33,3 +33,4 @@ Avoid "I" and "we", so a record reads the same whoever wrote it.
 | --- | --- |
 | [0001. Publish a linked-data vocabulary for CycloneDX 2.0, tracking its development branch](0001-why-this-project.md) | Accepted; scope changed by 0002 |
 | [0002. Rename to security-ld, and treat CycloneDX as one adaptor aligned to SPDX 3](0002-rename-to-security-ld-with-format-adaptors.md) | Accepted |
+| [0003. Make SBOMs in each repository's CI at each stage, and re-match them centrally](0003-make-sboms-in-each-repositorys-ci-and-rematch-centrally.md) | Accepted |
