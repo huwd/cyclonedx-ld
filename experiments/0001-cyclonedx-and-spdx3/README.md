@@ -4,7 +4,10 @@
 This experiment is that test.
 It loads SBOMs of the same software from three tools, in CycloneDX 1.4, 1.7 and 2.0 and in SPDX 3.0.1, into one RDF store, and checks how far they join on purls.
 
-Results are from 29 November 2026, with the tools in this flake's pinned Nixpkgs.
+It ran on 29 November 2026, with the tools in this flake's pinned Nixpkgs, on two systems:
+
+- the closure of `nixpkgs#hello`, 5 packages, whose SBOMs are committed in `fixtures/`
+- the closure of a NixOS laptop, 2,144 packages, with cdxgen run on the laptop configuration's flake; its SBOMs aren't committed, because they describe one machine in detail
 
 ## Findings
 
@@ -32,6 +35,16 @@ Results are from 29 November 2026, with the tools in this flake's pinned Nixpkgs
   Its document is valid against the `2.0-dev` schemas this repository pins.
   It has 2.0's new shape: components under `inventories`, `refId` instead of `bom-ref`, purls as identifiers claimed by a named party, and evidence of how each identity was found.
   Its purls are `pkg:generic/nixpkgs@78cc855`, so nothing joins them to packages in a closure, and its root, a flake, has no purl, so its dependency edges can't join either.
+- **A purl doesn't identify a Nix build.**
+  On the laptop, 268 of sbomnix's purls each name two or more different derivations, 552 components in all: `pkg:nix/libwebp@1.6.0` names four.
+  These can differ in patches, overrides or inputs, so a triage decision about one isn't necessarily true of the others.
+  Syft's `outputhash` qualifier tells them apart, and is exactly what normalising removes.
+- **The approach holds at the size of a NixOS system.**
+  The laptop's sbomnix SBOM, of 2,144 packages, converts to SPDX 3.0.1 that passes SPDX's shapes, and its two forms agree on all 10,855 dependency edges between purls.
+- **Tools disagree on names and versions, as well as qualifiers.**
+  On the laptop, 1,377 packages join across sbomnix, its SPDX copy and Syft once qualifiers are removed.
+  Another 483 are only in sbomnix, mostly configuration files and units with no version, such as `pkg:nix/NetworkManager.conf`, which Syft names differently, such as `pkg:nix/etc-sysctl.d@60`.
+  And 84 are only in Syft, because it parses names and versions from store paths while sbomnix reads them from derivations: Syft gives `pkg:nix/dbus@1` and `pkg:nix/font-adobe@100dpi-1.0.4`, where sbomnix gives `pkg:nix/dbus@1.16.2` and `pkg:nix/font-adobe-100dpi`.
 - **Oxigraph stores `xsd:dateTimeStamp` as `xsd:dateTime`.**
   SPDX's shapes require `dateTimeStamp`, so SHACL validation has to run on a document before it goes into Oxigraph, not on the store's contents.
 - **Most CycloneDX content is still in the placeholder namespace.**
@@ -43,8 +56,12 @@ Results are from 29 November 2026, with the tools in this flake's pinned Nixpkgs
 These are inputs for decision records, not decisions.
 
 - Keep SPDX 3 as the base vocabulary: reusing its terms in the CycloneDX context made joins work without writing any alignment.
-- Treat package identity as the project's own problem.
-  A normalised purl is a start, but 2.0's party-claimed identifiers and evidence suggest a better model: record each tool's claim, and derive matches with their provenance.
+- Treat package identity as the project's own problem, at two levels:
+  - a **package**, such as a purl without qualifiers, which is what advisories name and portable triage is about
+  - a **build**, such as a store path or output hash, which is what a system runs and local triage is about
+
+  2.0's party-claimed identifiers and evidence fit this: record each tool's claim, and derive matches with their provenance.
+- Prefer sbomnix's names for Nix closures, because they come from derivations, and treat a store-path parser like Syft's as a second, weaker claim.
 - The namespace and BOM-Link questions in ADR 0002 are now concrete: the adaptor already mints `urn:cdx:` IRIs, and the SPDX converter mints placeholder `urn:spdx-experiment:` IRIs.
 - cdxgen is the closest to what the graph needs, but would need closure support for Nix.
   sbomnix stays the source for closures until then.
