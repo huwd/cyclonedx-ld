@@ -18,7 +18,8 @@ out=$(realpath "$1")
 mkdir -p "$out/inventory" "$out/references"
 work=$(mktemp -d)
 trap 'rm -rf "$work"' EXIT
-py() { python3 -I "$here/$1" "${@:2}"; }
+# -B: compare_matches.py imports osv_to_rdf.py, so don't leave a bytecode cache here.
+py() { python3 -I -B "$here/$1" "${@:2}"; }
 run() { nix shell --inputs-from "$root" "nixpkgs#$1" -c "${@:2}"; }
 
 # app  repository@commit  lockfile files, as in experiment 0002
