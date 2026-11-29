@@ -3,7 +3,8 @@
 #
 # When more than one annotation matches a file, the last one wins:
 # code is Apache-2.0 by default, and the vocabulary and its documentation
-# are CC-BY-4.0. ADR 0001 explains the split.
+# are CC-BY-4.0, matched by file type so that adaptor folders follow the
+# same rule. ADR 0001 explains the split.
 version = 1
 
 [[annotations]]
@@ -14,9 +15,8 @@ SPDX-License-Identifier = "Apache-2.0"
 [[annotations]]
 path = [
   "**/*.md",
-  "context/**",
-  "vocab/**",
-  "shapes/**",
+  "**/*.ttl",
+  "**/*.jsonld",
   "examples/**",
 ]
 SPDX-FileCopyrightText = "2026 Huw Diprose"

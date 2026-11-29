@@ -1,5 +1,5 @@
 {
-  description = "Linked-data vocabulary for CycloneDX 2.0";
+  description = "Linked-data vocabulary and format adaptors for a security graph";
 
   inputs = {
     nixpkgs.url = "github:NixOS/nixpkgs/nixos-unstable";
