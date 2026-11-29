@@ -1,0 +1,23 @@
+# Licensing for every file, in the REUSE format (https://reuse.software).
+# `just licence-lint` checks that every file is covered.
+#
+# When more than one annotation matches a file, the last one wins:
+# code is Apache-2.0 by default, and the vocabulary and its documentation
+# are CC-BY-4.0. ADR 0001 explains the split.
+version = 1
+
+[[annotations]]
+path = "**"
+SPDX-FileCopyrightText = "2026 Huw Diprose"
+SPDX-License-Identifier = "Apache-2.0"
+
+[[annotations]]
+path = [
+  "**/*.md",
+  "context/**",
+  "vocab/**",
+  "shapes/**",
+  "examples/**",
+]
+SPDX-FileCopyrightText = "2026 Huw Diprose"
+SPDX-License-Identifier = "CC-BY-4.0"
