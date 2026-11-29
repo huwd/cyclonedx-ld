@@ -62,6 +62,7 @@
           ps.pyshacl
           ps.rdflib
           ps.univers
+          ps.pyyaml
         ]);
       });
 

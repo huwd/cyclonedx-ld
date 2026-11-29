@@ -77,3 +77,11 @@ experiment-0003:
     set -euo pipefail
     py=$(nix build .#experiment-python --no-link --print-out-paths)
     PATH="$py/bin:$PATH" {{exp3}}/run.sh "$(mktemp -d)"
+
+# Run experiment 0003's second pass: replay 80 days of advisory history
+# against experiment 0002's SBOMs (needs the network)
+experiment-0003-replay:
+    #!/usr/bin/env bash
+    set -euo pipefail
+    py=$(nix build .#experiment-python --no-link --print-out-paths)
+    PATH="$py/bin:$PATH" {{exp3}}/replay.sh "$(mktemp -d)"

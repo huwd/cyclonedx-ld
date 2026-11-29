@@ -1,0 +1,21 @@
+# The triage statements whose advisory changed after they were made, or
+# whose match no longer holds: the ones a person would need to look at.
+PREFIX sld: <https://security-ld.invalid/vocab#>
+
+SELECT ?package ?advisory (?triaged AS ?triagedRevision) (?now AS ?currentRevision) ?status WHERE {
+  GRAPH <urn:security-ld:triage> {
+    ?triage sld:about ?match ; sld:package ?package ; sld:advisoryId ?advisory ;
+      sld:triagedRevision ?triaged ; sld:triagedRangeDigest ?seen .
+  }
+  OPTIONAL {
+    GRAPH <urn:security-ld:matches> { ?match sld:advisoryRevision ?now ; sld:rangeDigest ?digest }
+  }
+  BIND (
+    IF(!BOUND(?now), "match no longer holds: the triage is stale",
+    IF(?now = ?triaged, "holds, advisory unchanged",
+    IF(?digest = ?seen, "holds, advisory revised but its ranges unchanged",
+       "holds, but the ranges changed: needs re-review")))
+    AS ?status)
+  FILTER (?status != "holds, advisory unchanged")
+}
+ORDER BY ?status ?package ?advisory

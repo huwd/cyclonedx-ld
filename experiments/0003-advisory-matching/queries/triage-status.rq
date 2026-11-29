@@ -1,0 +1,21 @@
+# What became of each triage statement by the end of the replay: whether its
+# match still holds, and if so whether the advisory changed since it was
+# triaged, and whether that change touched the ranges that matched.
+PREFIX sld: <https://security-ld.invalid/vocab#>
+
+SELECT ?status (COUNT(?triage) AS ?statements) WHERE {
+  GRAPH <urn:security-ld:triage> {
+    ?triage sld:about ?match ; sld:triagedRevision ?triaged ; sld:triagedRangeDigest ?seen .
+  }
+  OPTIONAL {
+    GRAPH <urn:security-ld:matches> { ?match sld:advisoryRevision ?now ; sld:rangeDigest ?digest }
+  }
+  BIND (
+    IF(!BOUND(?now), "match no longer holds: the triage is stale",
+    IF(?now = ?triaged, "holds, advisory unchanged",
+    IF(?digest = ?seen, "holds, advisory revised but its ranges unchanged",
+       "holds, but the ranges changed: needs re-review")))
+    AS ?status)
+}
+GROUP BY ?status
+ORDER BY ?status

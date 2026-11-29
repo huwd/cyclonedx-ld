@@ -1,0 +1,17 @@
+# Matches with no triage statement of their own, for a package that has a
+# triaged match under an alias of the same vulnerability.
+PREFIX sld: <https://security-ld.invalid/vocab#>
+
+SELECT ?package ?untriaged ?triagedAs WHERE {
+  GRAPH <urn:security-ld:matches> {
+    ?match sld:package ?package ; sld:advisoryId ?untriaged .
+    ?other sld:package ?package ; sld:advisoryId ?triagedAs .
+  }
+  GRAPH <urn:security-ld:triage> { ?t sld:about ?other }
+  FILTER NOT EXISTS { GRAPH <urn:security-ld:triage> { ?u sld:about ?match } }
+  GRAPH <urn:security-ld:aliases> {
+    { ?a sld:alias ?b } UNION { ?b sld:alias ?a }
+  }
+  FILTER (?a = IRI(CONCAT("urn:security-ld:advisory:", ?untriaged)) && ?b = IRI(CONCAT("urn:security-ld:advisory:", ?triagedAs)))
+}
+ORDER BY ?package ?untriaged
