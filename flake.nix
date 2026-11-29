@@ -61,6 +61,7 @@
           ps.pyoxigraph
           ps.pyshacl
           ps.rdflib
+          ps.univers
         ]);
       });
 
