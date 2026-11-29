@@ -10,6 +10,17 @@
       url = "github:CycloneDX/specification/2.0-dev";
       flake = false;
     };
+
+    # SPDX 3.0.1's JSON-LD context and SHACL shapes, for experiment 0001.
+    # They are published files, so flake.lock pins them by hash.
+    spdx-context = {
+      url = "https://spdx.org/rdf/3.0.1/spdx-context.jsonld";
+      flake = false;
+    };
+    spdx-shapes = {
+      url = "https://spdx.org/rdf/3.0.1/spdx-model.ttl";
+      flake = false;
+    };
   };
 
   outputs =
@@ -17,6 +28,8 @@
       self,
       nixpkgs,
       cyclonedx-spec,
+      spdx-context,
+      spdx-shapes,
     }:
     let
       systems = [
@@ -33,6 +46,22 @@
         schemas = pkgs.runCommand "cyclonedx-2.0-schemas" { } ''
           cp -r ${cyclonedx-spec}/schema/2.0 $out
         '';
+
+        # SPDX 3.0.1's context and shapes in one folder. `just experiment-0001`
+        # reads them from here, so the experiment runs offline.
+        spdx-model = pkgs.runCommand "spdx-3.0.1-model" { } ''
+          mkdir $out
+          cp ${spdx-context} $out/spdx-context.jsonld
+          cp ${spdx-shapes} $out/spdx-model.ttl
+        '';
+
+        # Python for experiment 0001: SPDX's 3.0.1 bindings, Oxigraph and pySHACL.
+        experiment-python = pkgs.python3.withPackages (ps: [
+          ps.spdx-python-model
+          ps.pyoxigraph
+          ps.pyshacl
+          ps.rdflib
+        ]);
       });
 
       devShells = forAllSystems (pkgs: {
@@ -43,10 +72,7 @@
             pkgs.markdownlint-cli2
             pkgs.reuse
             pkgs.check-jsonschema
-            (pkgs.python3.withPackages (ps: [
-              ps.rdflib
-              ps.pyshacl
-            ]))
+            self.packages.${pkgs.stdenv.hostPlatform.system}.experiment-python
           ];
         };
       });

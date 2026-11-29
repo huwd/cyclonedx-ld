@@ -36,7 +36,33 @@
     "root": {
       "inputs": {
         "cyclonedx-spec": "cyclonedx-spec",
-        "nixpkgs": "nixpkgs"
+        "nixpkgs": "nixpkgs",
+        "spdx-context": "spdx-context",
+        "spdx-shapes": "spdx-shapes"
+      }
+    },
+    "spdx-context": {
+      "flake": false,
+      "locked": {
+        "narHash": "sha256-iF9ss7cIiQ8zu3oel5YOcFG8m3Mklcqv6TJyo63f5/8=",
+        "type": "file",
+        "url": "https://spdx.org/rdf/3.0.1/spdx-context.jsonld"
+      },
+      "original": {
+        "type": "file",
+        "url": "https://spdx.org/rdf/3.0.1/spdx-context.jsonld"
+      }
+    },
+    "spdx-shapes": {
+      "flake": false,
+      "locked": {
+        "narHash": "sha256-A8ND+vPUM2GUoh30DqvuWiIdcK20KGMVeofWmcYIHCc=",
+        "type": "file",
+        "url": "https://spdx.org/rdf/3.0.1/spdx-model.ttl"
+      },
+      "original": {
+        "type": "file",
+        "url": "https://spdx.org/rdf/3.0.1/spdx-model.ttl"
       }
     }
   },
