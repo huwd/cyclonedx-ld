@@ -1,0 +1,16 @@
+# CryptaMap's posture for a few AWS resource types, counted by asset. The
+# resource type and posture are CryptaMap properties, which the CycloneDX
+# adaptor loads as name-value pairs, so each needs its own pattern.
+PREFIX cdx: <https://security-ld.invalid/cyclonedx#>
+
+SELECT ?resourceType ?posture (COUNT(DISTINCT ?asset) AS ?assets) WHERE {
+  GRAPH ?g {
+    ?bom cdx:component ?asset .
+    ?asset cdx:property ?t , ?p .
+    ?t cdx:propertyName "cryptamap:resourceType" ; cdx:propertyValue ?resourceType .
+    ?p cdx:propertyName "cryptamap:posture" ; cdx:propertyValue ?posture .
+  }
+  FILTER (?resourceType IN ("AWS::KMS::Key", "AWS::S3::Bucket", "AWS::CertificateManager::Certificate"))
+}
+GROUP BY ?resourceType ?posture
+ORDER BY ?resourceType DESC(?assets)
