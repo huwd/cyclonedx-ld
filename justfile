@@ -51,6 +51,7 @@ experiment-0001-on store-path name flake-dir:
 
 exp2 := "experiments/0002-registered-ecosystems"
 exp3 := "experiments/0003-advisory-matching"
+exp4 := "experiments/0004-cryptamap-mock"
 
 # Run experiment 0002 on its fixtures, one app at a time
 experiment-0002:
@@ -85,3 +86,11 @@ experiment-0003-replay:
     set -euo pipefail
     py=$(nix build .#experiment-python --no-link --print-out-paths)
     PATH="$py/bin:$PATH" {{exp3}}/replay.sh "$(mktemp -d)"
+
+# Run experiment 0004: CryptaMap's mock CBOM of an AWS account, through this
+# project's adaptor (needs the network)
+experiment-0004:
+    #!/usr/bin/env bash
+    set -euo pipefail
+    py=$(nix build .#experiment-python --no-link --print-out-paths)
+    PATH="$py/bin:$PATH" {{exp4}}/run.sh "$(mktemp -d)"
